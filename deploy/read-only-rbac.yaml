@@ -1,0 +1,13 @@
+# Apply only in a namespace where the operator needs access. Bind the Role
+# to an existing identity using your organization's access-control process.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: kube-triage-reader
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "events"]
+    verbs: ["list"]
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["list"]

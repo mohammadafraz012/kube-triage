@@ -1,0 +1,34 @@
+{
+  "pods": [
+    {
+      "metadata": {"name": "checkout-api-7d8c"},
+      "status": {
+        "phase": "Running",
+        "conditions": [{"type": "Ready", "status": "False"}],
+        "containerStatuses": [
+          {
+            "name": "api",
+            "restartCount": 8,
+            "state": {"waiting": {"reason": "CrashLoopBackOff"}},
+            "lastState": {"terminated": {"reason": "OOMKilled"}}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {"name": "worker-5ca"},
+      "status": {
+        "phase": "Pending",
+        "conditions": [{"type": "PodScheduled", "status": "False"}]
+      }
+    }
+  ],
+  "deployments": [
+    {"metadata": {"name": "checkout-api"}, "spec": {"replicas": 3},
+     "status": {"availableReplicas": 1}}
+  ],
+  "events": [
+    {"type": "Warning", "reason": "FailedScheduling",
+     "involvedObject": {"kind": "Pod", "name": "worker-5ca"}}
+  ]
+}
