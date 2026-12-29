@@ -1,4 +1,8 @@
-# kube-triage
+# Kube-Triage
+
+[![CI](https://github.com/mohammadafraz012/kube-triage/actions/workflows/ci.yml/badge.svg)](https://github.com/mohammadafraz012/kube-triage/actions/workflows/ci.yml)
+
+**Kubernetes incident diagnostics · Read-only automation · Python**
 
 A read-only CLI for first-response Kubernetes incident triage. It turns resource
 metadata into a prioritized list of failure signals and suggested investigation steps.
@@ -6,6 +10,21 @@ metadata into a prioritized list of failure signals and suggested investigation 
 During an on-call incident, quickly distinguish an application crash from a
 failed rollout, an image-pull problem, or scheduling pressure without running
 a dozen individual commands.
+
+## Example investigation
+
+The bundled snapshot reproduces a checkout workload with a crash loop, prior
+OOM termination, unavailable deployment replicas and a scheduling failure.
+The tool prioritizes the signals rather than claiming a definitive root cause.
+
+```text
+[CRITICAL] pod/checkout-api-7d8c:api - CrashLoopBackOff: Container is waiting.
+  Next: Inspect previous container logs and recent application changes.
+[CRITICAL] pod/worker-5ca - Unschedulable: Pod is not scheduled.
+  Next: Inspect scheduling events, capacity, taints, affinity, and PVC binding.
+[WARNING] deployment/checkout-api - UnavailableReplicas: 1/3 desired replicas available.
+  Next: Check rollout status, ReplicaSets, pod failures and capacity.
+```
 
 ## Quick start
 
@@ -85,3 +104,9 @@ Restart counts are cumulative; historical event warnings may no longer be
 relevant. No detection rule matching does not prove service health. This tool
 does not evaluate application SLOs, node metrics, network reachability, or
 resource utilization. Validate suggested investigations before making changes.
+
+## Related project
+
+[SLO Control Plane](https://github.com/mohammadafraz012/slo-control-plane) complements
+incident diagnosis with request-based availability objectives, Prometheus burn-rate
+alerts and error-budget monitoring.
